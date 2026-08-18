@@ -1,0 +1,247 @@
+---
+import floreria from "../assets/images/floreria.png";
+import erp from "../assets/images/erp-zenith.png";
+import ecommerce from "../assets/images/ecommerce-dj.png";
+import voraGym from "../assets/images/vora-gym.png";
+
+const projects = [
+  {
+    title: "Vora Gym",
+    description:
+      "App de coaching fitness con planes personalizados potenciados por IA y bases de datos propias.",
+    tech: [
+      { name: "React Native" },
+      { name: "TypeScript" },
+      { name: "Node.js" },
+      { name: "PostgreSQL" },
+      { name: "Google Gemini AI" },
+    ],
+    image: voraGym,
+    phone: true,
+  },
+  {
+    title: "Plantas Jimenez",
+    description:
+      "Catálogo digital para florería con diseño de bouquets y gestión de pedidos.",
+    tech: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Tailwind CSS" },
+      { name: "PostgreSQL" },
+      { name: "Prisma" },
+      { name: "Stripe", color: "#635BFF" },
+    ],
+
+    image: floreria,
+    url: "https://plantasjimenez.netlify.app/",
+  },
+  {
+    title: "ERP Zenith",
+    description:
+      "Sistema ERP para gestión empresarial con módulos de inventario y contabilidad.",
+    tech: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Tailwind CSS" },
+      { name: "PostgreSQL" },
+      { name: "Prisma" },
+      { name: "Stripe" },
+    ],
+
+    image: erp,
+    url: "https://zenitherpp.netlify.app/",
+  },
+  {
+    title: "E-Commerce DJ",
+    description:
+      "Plataforma de comercio electrónico para equipo de DJ con pasarela de pagos.",
+    tech: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Tailwind CSS" },
+      { name: "PostgreSQL" },
+      { name: "Prisma" },
+      { name: "Stripe" },
+    ],
+
+    image: ecommerce,
+    url: "https://djgdl.netlify.app/",
+  },
+];
+---
+
+<section class="projects section" id="proyectos">
+  <div class="container">
+    <p class="section-label reveal">Proyectos</p>
+    <div class="projects-grid">
+      {
+        projects.map((project, i) => (
+          <div class={`project-card reveal delay-${i + 2}`}>
+            <div
+              class={`project-image-wrapper${project.phone ? " phone" : ""}`}
+            >
+              <img
+                src={project.image.src}
+                alt={project.title}
+                class="project-image"
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+              />
+              <div class="project-overlay" />
+            </div>
+            <div class="project-info">
+              <div class="project-header">
+                <h3 class="project-title">{project.title}</h3>
+              </div>
+              <p class="project-desc">{project.description}</p>
+              <div class="project-tech">
+                {project.tech.map((t) => (
+                  <span class="tech-tag">{t.name}</span>
+                ))}
+              </div>
+            </div>
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                class="project-link-overlay"
+              />
+            ) : null}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+  .projects h2 {
+    margin-bottom: 4rem;
+  }
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .project-card {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-card:has(.project-link-overlay) {
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+  .project-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111;
+  }
+  .project-image-wrapper.phone {
+    aspect-ratio: 9 / 16;
+    max-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-image-wrapper.phone .project-image {
+    object-fit: contain;
+    padding: 2rem;
+  }
+  .project-card:hover .project-image {
+    transform: scale(1.05);
+  }
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.5) 40%,
+      rgba(0, 0, 0, 0.2) 100%
+    );
+  }
+  .project-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+  }
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .project-title {
+    font-family: "Doto", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    color: var(--text);
+  }
+  .project-desc {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+  }
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tech-tag {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.65rem;
+    border: none;
+    border-radius: 100px;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.08);
+    transition: background 0.3s ease;
+  }
+  .project-card:hover .tech-tag {
+    background: rgba(167, 139, 250, 0.15);
+  }
+  .project-link-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+
+  @media (max-width: 768px) {
+    .project-info {
+      padding: 1.5rem;
+    }
+  }
+</style>
